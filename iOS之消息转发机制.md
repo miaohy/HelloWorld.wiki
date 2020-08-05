@@ -1,0 +1,8 @@
+为什么可以消息转发呢？
+因为oc有运行时的特点，可以在运行时动态添加方法，动态添加方法的过程就是动态消息转发
+分为三个步骤
+动态方法解析
+快速消息转发机制
+完整消息转发机制
+
+具体过程：通过sel执行函数，查找对象中有无对应函数实现，有执行imp，没有的话就会执行对象中的resolveinstancemethod函数，函数中对这个sel对象判断是否可以执行，是的话执行函数imp，没有的话，执行对象中的forwardingtargetforselector函数假如返回一个对象，返回对象就会执行sel函数，返回nil或者self就会执行对象中的methodsignatureselector函数返回函数签名，返回nil的话，抛出doesn'trecgonselector异常，返回有效执行对象中的forwardinginvocation函数，结束。
