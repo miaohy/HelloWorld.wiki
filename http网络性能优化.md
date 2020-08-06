@@ -22,3 +22,28 @@ http消息结构
 缓存
 功能分 优化行缓存 存储型缓存
 形式 内存缓存 磁盘缓存
+
+设置伪造证书
+//cerPath为证书在bundle里的路径
+NSData *certData = [NSData dataWithContentsOfFile:cerPath];
+
+SecCertificateRef httpBinCertificate = SecCertificateCreateWithData(NULL, (__bridge CFDataRef)(certData));
+NSSet *certSet = [[NSSet alloc] initWithObjects:(__bridge_transfer NSData *)SecCertificateCopyData(httpBinCertificate), nil];
+    
+AFSecurityPolicy *securityPolicy = [AFSecurityPolicy policyWithPinningMode:AFSSLPinningModePublicKey];
+// 是否允许,NO-- 不允许无效的证书
+[securityPolicy setAllowInvalidCertificates:NO];
+// 设置证书
+[securityPolicy setPinnedCertificates:certSet];
+[AFHTTPSessionManager manager].securityPolicy = securityPolicy;
+
+设置请求并发数
+哪些需要失败重发
+将数据库的读写放在子线程操作
+数据列表删除插入请求网络的同时会存入本地数据库，这样做的目的是防止用户看到数据与自己操作不一致不同步的问题
+针对网络请求错误码的规划
+请求设置依赖关系
+数据上我么可以使用protocolbuffer，数据量比较小，会减少流量，
+测试环境使用http请求
+http证书验证
+
