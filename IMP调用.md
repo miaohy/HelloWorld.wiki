@@ -16,7 +16,7 @@
     void (*testIMP)(id,SEL) = (void*)imp;
     testIMP(self,asel);
 }
-
+``
 
 有一个参数情况
 - (void)testIMP:(NSString*)str{
