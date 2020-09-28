@@ -1,8 +1,8 @@
-``dffd``无参数情况：
+``无参数情况：
 - (void)testIMP{
     NSLog(@"SUCCESS");
 }
-
+``
 - (void)dowork{
     NSLog(@"dowork");
     SEL asel = NSSelectorFromString(@"testIMP");
